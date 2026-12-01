@@ -2,28 +2,57 @@
 
 ## Completed Work
 
-TODO
+- Developed an AI Personal Finance Agent workflow using LangGraph.
+- Implemented financial data validation.
+- Added conditional routing for purchase and cancellation actions.
+- Implemented purchase analysis and financial decision-making.
+- Added purchase history management.
+- Implemented purchase cancellation.
+- Added automatic recalculation of savings after cancellation.
+- Integrated InMemorySaver to preserve workflow state between calls within the same thread.
+- Tested the main workflow, including successful purchases, unaffordable purchases, cancellations, invalid actions, and repeated cancellations.
 
 ## Important Commits
 
-TODO
+- TODO: Add commit hashes after committing the Week 14 implementation.
 
 ## Current Functionality
 
-TODO
+- Validates user financial information.
+- Analyzes whether a planned purchase is affordable.
+- Calculates remaining savings and projected savings.
+- Checks whether a purchase affects the user's savings goal.
+- Saves approved purchases in purchase history.
+- Cancels existing purchases.
+- Detects purchases that are not found in history.
+- Recalculates savings after cancellation.
+- Preserves workflow state between calls using InMemorySaver.
 
 ## Problems Encountered
 
-TODO
+- Purchases were initially added to history before the affordability decision.
+- The cancellation process did not provide a clear response when a purchase was not found.
+- The workflow needed to be recompiled after updating its nodes.
 
 ## Solutions
 
-TODO
+- Added conditional routing so purchase history is updated only after the financial decision.
+- Improved cancellation logic to check purchase history and return appropriate status messages.
+- Updated the cancellation node and recompiled the LangGraph workflow.
+- Tested both successful and unsuccessful cancellation scenarios.
 
 ## What I Learned
 
-TODO
+- How to build a multi-step workflow using LangGraph.
+- How to use conditional edges for decision-making.
+- How to manage financial information through shared state.
+- How to implement purchase history and cancellation logic.
+- How to use InMemorySaver for thread-level state persistence.
+- How to test different workflow scenarios.
 
 ## Next Week
 
-TODO
+- Improve the agent's conversational abilities.
+- Connect natural-language user requests to workflow actions.
+- Explore more advanced memory management.
+- Improve the interaction between the LLM and the LangGraph workflow.
