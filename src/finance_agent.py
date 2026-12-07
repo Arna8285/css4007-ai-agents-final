@@ -77,6 +77,34 @@ allowed_tools = {
 llm_with_tools = llm.bind_tools(tools)
 
 
+# Повторяем выполнение инструмента при временных ошибках
+def execute_tool_with_retries(
+    selected_tool,
+    tool_args: dict,
+    tool_name: str,
+    max_retries: int = 2
+):
+    for attempt in range(max_retries + 1):
+        try:
+            return selected_tool.invoke(tool_args)
+
+        except (TimeoutError, ConnectionError):
+            if attempt >= max_retries:
+                logging.exception(
+                    "Tool %s failed after %s retries",
+                    tool_name,
+                    max_retries
+                )
+                raise
+
+            logging.warning(
+                "Temporary failure in %s. Retry %s of %s",
+                tool_name,
+                attempt + 1,
+                max_retries
+            )
+
+
 # Запускаем финансового агента
 def run_finance_agent(
     user_request: str,
@@ -178,27 +206,40 @@ def run_finance_agent(
             else:
                 tool_args = tool_call["args"]
 
-                # Записываем только названия и типы аргументов
-                # без сохранения финансовых значений
-                argument_types = {
-                    key: type(value).__name__
-                    for key, value in tool_args.items()
-                }
-
-                logging.info(
-                    "Tool arguments received: %s",
-                    argument_types
-                )
-
                 try:
-                    # Проверяем аргументы и выполняем инструмент
+                    # Проверяем структуру аргументов
+                    if not isinstance(tool_args, dict):
+                        raise ValueError("Tool arguments must be a dictionary.")
+
+                    # Записываем только названия и типы аргументов
+                    # без сохранения финансовых значений
+                    argument_types = {
+                        key: type(value).__name__
+                        for key, value in tool_args.items()
+                    }
+
+                    logging.info(
+                        "Tool arguments received: %s",
+                        argument_types
+                    )
+
+                    # Получаем разрешённый инструмент
                     selected_tool = tools_by_name[tool_name]
-                    result = selected_tool.invoke(tool_args)
+
+                    # Выполняем инструмент с повторными попытками
+                    result = execute_tool_with_retries(
+                        selected_tool,
+                        tool_args,
+                        tool_name
+                    )
 
                     logging.info("Tool arguments validated successfully")
                     logging.info("Tool %s completed successfully", tool_name)
                     logging.info("Tool execution outcome: success")
                     logging.info("Financial data was not modified")
+
+                    # Сбрасываем счётчик после успешного выполнения
+                    tool_failures = 0
 
                 except Exception:
                     tool_failures += 1
@@ -246,3 +287,4 @@ def run_finance_agent(
     logging.warning("Agent stopped: execution step limit reached")
 
     return "Agent stopped: maximum execution steps reached."
+
