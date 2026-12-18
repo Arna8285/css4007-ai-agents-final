@@ -14,7 +14,8 @@
 
 ## Important Commits
 
-- TODO: Add commit hashes after committing the Week 14 implementation.
+- `356f2fe` — Implement Week 14 LangGraph workflow.
+- `aa4c46d` — Add research paper and research summary.
 
 ## Current Functionality
 
