@@ -3,7 +3,7 @@ import math
 
 
 def validate_number(value: float, name: str) -> None:
-    """Проверяет, что значение является корректным неотрицательным числом."""
+    """Проверяет корректность неотрицательного числа."""
 
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{name} must be a number.")
@@ -73,4 +73,37 @@ def check_savings_goal(
         "total_savings": total_savings,
         "savings_goal": savings_goal,
         "achievable": achievable
+    }
+
+
+def evaluate_purchase(
+    current_savings: float,
+    monthly_savings: float,
+    months: int,
+    purchase_cost: float,
+    savings_goal: float
+) -> dict:
+    """Оценивает покупку с учётом финансовой цели."""
+
+    validate_number(current_savings, "Current savings")
+    validate_number(monthly_savings, "Monthly savings")
+    validate_months(months)
+    validate_number(purchase_cost, "Purchase cost")
+    validate_number(savings_goal, "Savings goal")
+
+    savings_after_purchase = (
+        current_savings - purchase_cost
+    )
+
+    projected_savings = (
+        savings_after_purchase + monthly_savings * months
+    )
+
+    return {
+        "current_savings": current_savings,
+        "purchase_cost": purchase_cost,
+        "savings_after_purchase": savings_after_purchase,
+        "projected_savings": projected_savings,
+        "savings_goal": savings_goal,
+        "achievable": projected_savings >= savings_goal
     }
