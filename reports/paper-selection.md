@@ -1,41 +1,43 @@
-# Research Paper Selection — Semester Week 14 (A level)
+# Research Paper Selection — Semester Week 14 (A Level)
 
 ## Title
 
-From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents
+Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes
 
 ## Authors
 
-Ling Yue, Kushal Raj Bhandari, Ching-Yun Ko, Dhaval C Patel, Shuxin Lin, Nianjun Zhou, Jianxi Gao, Pin-Yu Chen, and Shaowu Pan.
+Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, and Aurora Pinzón Arzola.
 
 ## Original Public Release Date
 
-23 March 2026 (first public release on arXiv).
+21 July 2026 (first public release on arXiv).
 
 ## Paper Link
 
-https://aclanthology.org/2026.findings-emnlp.1393/
+https://arxiv.org/abs/2607.19297
 
 ## Relevance and Technical Contribution
 
-This paper studies how workflows for Large Language Model (LLM) agents can be organized and optimized.
+This paper explains how LangGraph can be used to build stateful and multi-step AI agent workflows.
 
-It introduces the concept of Agentic Computation Graphs, which combine LLM calls, retrieval, tool usage, code execution, memory updates, and verification.
+It describes important technical concepts such as typed shared state, graph nodes, conditional routing, deterministic tools, retries, checkpoints, and workflow recovery.
 
-The paper compares static workflows, which are defined before execution, with dynamic workflows, which can be selected or changed depending on the task.
+The paper presents three practical workflow examples:
 
-This research is relevant to my AI Personal Finance Agent because my project uses a structured workflow with conditional routing, tool execution, and state management.
+1. SQL analytics with error correction and retry loops.
+2. Agentic retrieval-augmented generation with evidence checking.
+3. Human-in-the-loop policy review with interrupts and checkpoints.
 
-My project uses a predefined LangGraph workflow where transitions depend on the current financial state and user actions.
+This research is directly relevant to my AI Personal Finance Agent project because my application uses LangGraph to manage financial state, conditional workflow transitions, purchase history, and recalculation.
+
+The paper helped me understand why explicit state management and conditional routing are important for reliable AI agents.
 
 ## Figure, Algorithm, or Experiment to Explain
 
-I will explain the paper's comparison of static and dynamic agent workflows.
+I will explain Figure 1, which presents high-level workflow diagrams for the three LangGraph examples.
 
-A static workflow follows a predefined structure. A dynamic workflow can adapt its structure according to the task or execution results.
+The figure demonstrates how a workflow can follow different paths depending on its current state.
 
-This comparison is relevant to my project because the AI Personal Finance Agent uses a predefined LangGraph workflow with conditional transitions.
+For example, a failed validation can lead to a retry, weak evidence can trigger another retrieval attempt, and a high-risk decision can pause for human review.
 
-For example, the workflow can evaluate an additional purchase, update the purchase history, cancel a purchase, and recalculate projected savings.
-
-This demonstrates how structured workflows and state management help organize multi-step AI agent tasks.
+This is related to my project because the financial workflow also uses state and conditional transitions to handle additional purchases, purchase cancellation, and recalculation of savings.
