@@ -58,18 +58,25 @@ def project_savings(monthly_savings: float, months: int) -> dict:
 def check_savings_goal(
     monthly_savings: float,
     months: int,
-    savings_goal: float
+    savings_goal: float,
+    current_savings: float = 0
 ) -> dict:
-    """Проверяет достижимость финансовой цели."""
+    """Проверяет достижимость финансовой цели с учётом текущих накоплений."""
 
     validate_number(monthly_savings, "Monthly savings")
     validate_months(months)
     validate_number(savings_goal, "Savings goal")
+    validate_number(current_savings, "Current savings")
 
-    total_savings = monthly_savings * months
+    additional_savings = monthly_savings * months
+    total_savings = current_savings + additional_savings
     achievable = total_savings >= savings_goal
 
     return {
+        "current_savings": current_savings,
+        "monthly_savings": monthly_savings,
+        "months": months,
+        "additional_savings": additional_savings,
         "total_savings": total_savings,
         "savings_goal": savings_goal,
         "achievable": achievable
@@ -91,9 +98,7 @@ def evaluate_purchase(
     validate_number(purchase_cost, "Purchase cost")
     validate_number(savings_goal, "Savings goal")
 
-    savings_after_purchase = (
-        current_savings - purchase_cost
-    )
+    savings_after_purchase = current_savings - purchase_cost
 
     projected_savings = (
         savings_after_purchase + monthly_savings * months
@@ -107,3 +112,4 @@ def evaluate_purchase(
         "savings_goal": savings_goal,
         "achievable": projected_savings >= savings_goal
     }
+
