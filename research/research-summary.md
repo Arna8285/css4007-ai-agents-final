@@ -28,15 +28,13 @@ It presents three practical examples:
 
 ## Technical Concepts
 
-The paper explains several important LangGraph concepts:
-
-- **Typed shared state:** stores information between workflow steps.
-- **Graph nodes:** represent individual operations.
-- **Conditional routing:** selects the next workflow step based on the current state.
-- **Deterministic tools:** perform predictable operations.
-- **Retries:** help workflows recover from failures.
-- **Interrupts and checkpoints:** allow workflows to pause and resume.
-- **Execution traces:** help monitor agent behavior.
+- Typed shared state stores information between workflow steps.
+- Graph nodes represent individual operations.
+- Conditional routing selects the next workflow step.
+- Deterministic tools perform predictable operations.
+- Retries help workflows recover from failures.
+- Interrupts and checkpoints allow workflows to pause and resume.
+- Execution traces help monitor agent behavior.
 
 ## Relevance to My AI Personal Finance Agent
 

@@ -57,3 +57,16 @@
 - Connect natural-language user requests to workflow actions.
 - Explore more advanced memory management.
 - Improve the interaction between the LLM and the LangGraph workflow.
+
+## Research Paper
+
+- **Title:** Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes.
+- **Authors:** Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, and Aurora Pinzón Arzola.
+- **Original public release:** 21 July 2026.
+- **Link:** https://arxiv.org/abs/2607.19297
+
+The paper explains how LangGraph supports stateful and multi-step AI agent workflows through shared state, graph nodes, conditional routing, retries, interrupts, and checkpoints.
+
+This research is relevant to my project because my AI Personal Finance Agent uses LangGraph to manage financial information, purchase history, conditional transitions, purchase cancellation, and savings recalculation.
+
+I selected Figure 1 to explain how different workflow paths depend on the current state and decisions.
