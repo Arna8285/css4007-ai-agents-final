@@ -1,72 +1,53 @@
 ﻿# Research Paper Summary
 
-## 1. Paper Information
+## Paper Title
 
-**Title:** From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents
+Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes
 
-**Authors:** Ling Yue, Kushal Raj Bhandari, Ching-Yun Ko, Dhaval C Patel, Shuxin Lin, Nianjun Zhou, Jianxi Gao, Pin-Yu Chen, Shaowu Pan.
+## Authors
 
-**Affiliations:** Rensselaer Polytechnic Institute and IBM Research.
+Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, and Aurora Pinzón Arzola.
 
-**Year:** 2026
+## Publication Date
 
-**Publication:** Findings of the Association for Computational Linguistics: EMNLP 2026.
+21 July 2026 (first public release on arXiv).
 
-**Pages:** 29630–29658.
+## Main Idea
 
-**DOI:** 10.18653/2026.findings-emnlp.1393
+This paper explains how to build long-running, stateful, multi-step AI agent workflows using LangGraph.
 
-**Official paper:** https://aclanthology.org/2026.findings-emnlp.1393/
+It presents three practical examples:
 
-## 2. Research Overview
+1. SQL analytics with error correction and retry loops.
+2. Agentic retrieval-augmented generation with evidence checking.
+3. Human-in-the-loop policy review with interrupts and checkpoint recovery.
 
-This survey studies how workflows for Large Language Model (LLM)-based agents are designed and optimized.
+## Technical Contributions
 
-The authors describe agent workflows as Agentic Computation Graphs (ACGs). These workflows can combine LLM calls, information retrieval, tool use, code execution, memory updates, and verification.
+The paper explains several important LangGraph concepts:
 
-The paper distinguishes two main approaches:
+- Typed shared state for storing information between workflow steps.
+- Graph nodes for organizing individual operations.
+- Conditional routing for selecting the next step.
+- Deterministic tools for reliable execution.
+- Retries for handling temporary failures.
+- Interrupts and checkpoints for pausing and recovering workflows.
+- Execution traces for monitoring agent behavior.
 
-- **Static workflows:** the workflow structure is defined before deployment.
-- **Dynamic workflows:** the workflow can be selected, generated, or revised for a particular task before or during execution.
+## Relevance to My AI Personal Finance Agent
 
-The paper also discusses workflow optimization, evaluation methods, execution costs, and reliability.
+This paper is directly related to my AI Personal Finance Agent project.
 
-## 3. Main Research Ideas
+My project uses LangGraph to organize financial operations through a stateful workflow.
 
-The paper highlights three important dimensions:
+The workflow stores financial information, purchase history, intermediate calculations, and responses.
 
-1. When the workflow structure is determined.
-2. Which part of the workflow is optimized.
-3. Which evaluation signals are used to measure the results.
+Conditional transitions allow the application to handle different user actions, such as evaluating an additional purchase, cancelling a purchase, and recalculating projected savings.
 
-It also explains the difference between reusable workflow templates, graphs created for individual runs, and execution traces.
+The paper helped me understand how state management, conditional routing, and error handling can make multi-step AI workflows more organized and reliable.
 
-## 4. Connection to Our AI Personal Finance Agent
+## Conclusion
 
-Our project uses LangGraph to implement a structured financial assistant workflow.
+The main lesson from this paper is that complex AI agents need more than an LLM. They also need structured workflows, shared state, reliable tools, and clear execution control.
 
-The workflow includes:
-
-- Financial data validation.
-- Conditional action routing.
-- Purchase analysis.
-- Financial decision-making.
-- Purchase history updates.
-- Purchase cancellation and recalculation.
-- Execution state and stopping conditions.
-
-Our current implementation is a static workflow with conditional routing. Its structure is defined in advance, while transitions depend on the current state and decisions.
-
-The research paper provides a useful theoretical foundation for understanding this design and identifying possible future improvements.
-
-## 5. Conclusion
-
-This paper is relevant to our project because it explains how structured workflows support multi-step LLM agent execution.
-
-It helps us understand the difference between static and dynamic workflows and provides ideas for evaluating and improving AI agent systems.
-
-## 6. Reference
-
-Yue, L., Bhandari, K. R., Ko, C.-Y., Patel, D. C., Lin, S., Zhou, N., Gao, J., Chen, P.-Y., & Pan, S. (2026). From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents. Findings of the Association for Computational Linguistics: EMNLP 2026, 29630–29658.
-
-https://doi.org/10.18653/2026.findings-emnlp.1393
+These ideas are useful for building an AI Personal Finance Agent that performs financial calculations and evaluates purchase decisions.
