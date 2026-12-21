@@ -1,197 +1,187 @@
-# Final Project Report
+
+@'
+# Final Report
 
 ## Fork URL and Final Commit Hash
 
-**GitHub Repository:**  
-https://github.com/Arna8285/css4007-ai-agents-final
+**GitHub Repository:** https://github.com/Arna8285/css4007-ai-agents-final
 
-**Final Commit Hash:**  
-`72ebd9655d706ec0648df764bad9259c817a50e6`
+**Branch:** main
 
-**Project:** AI Personal Finance Agent  
-**Demonstrated Level:** Level A
+**Latest verified project commit before final report updates:** 72ebd9655d706ec0648df764bad9259c817a50e6
 
 ## Demonstrated Level and Functionality
 
-The project implements an AI Personal Finance Agent that helps users understand their savings and evaluate additional purchases.
+**Demonstrated Level: A — AI Personal Finance Agent**
 
-The application provides four financial tools:
+The project is an AI-powered personal finance assistant that helps users understand their savings and evaluate additional purchases.
 
-1. `monthly_savings_tool` — calculates monthly savings from income and expenses.
-2. `project_savings_tool` — projects savings over a selected number of months.
-3. `savings_goal_tool` — checks whether a financial goal is achievable, including current savings.
-4. `evaluate_purchase_tool` — evaluates an additional purchase and its effect on the savings goal.
+The application can:
+- Calculate monthly savings from income and expenses.
+- Project savings over a selected period.
+- Check whether a financial goal can be achieved.
+- Evaluate an additional purchase.
+- Calculate savings after a purchase.
+- Manage purchase history and cancel purchases.
+- Recalculate projected savings after changes.
+- Answer financial questions using natural language.
 
-The agent uses an LLM to select and call appropriate tools. The project also includes a Streamlit web interface where users can enter financial information and view results.
+The application also supports users who do not want to make an additional purchase.
 
 ## Setup and Execution
 
 **Requirements:**
 - Python 3.13
-- OpenAI API key
-- Required Python libraries, including LangChain, LangGraph, Streamlit, and python-dotenv.
+- An OpenAI API key
+- Project dependencies listed in requirements.txt
 
 **Setup:**
 
-1. Clone the repository:
+1. Clone the GitHub repository.
+2. Open the project directory.
+3. Install the dependencies:
 
-```bash
-git clone https://github.com/Arna8285/css4007-ai-agents-final.git
-cd css4007-ai-agents-final
-```
+`py -3.13 -m pip install -r requirements.txt`
 
-2. Install the required dependencies:
+4. Configure the OpenAI API key in the project's `.env` file.
 
-```bash
-py -3.13 -m pip install streamlit langgraph langchain langchain-openai python-dotenv pytest
-```
+**Run the application:**
 
-3. Create a `.env` file in the project root and add:
+`py -3.13 -m streamlit run app.py`
 
-```text
-OPENAI_API_KEY=your_api_key
-```
+The Streamlit interface opens in the browser.
 
-4. Run the application:
+**Run automated tests:**
 
-```bash
-py -3.13 -m streamlit run app.py
-```
-
-5. Open the local address:
-
-`http://localhost:8501`
-
-**Run tests:**
-
-```bash
-py -3.13 -m pytest -v
-```
+`py -3.13 -m pytest -v`
 
 ## Architecture and Decisions
 
-The project uses Python, LangChain, LangGraph, OpenAI, and Streamlit.
+The project combines an LLM, financial calculation tools, LangGraph, and a Streamlit interface.
 
-The main architecture consists of:
+**Main components:**
 
-- **Streamlit interface:** collects financial information and displays results.
-- **LLM:** understands user requests and selects suitable financial tools.
-- **Financial tools:** perform calculations and evaluate purchases.
-- **Agent execution loop:** manages tool calls and controls execution.
-- **LangGraph workflow:** manages financial state, conditional transitions, purchase history, and recalculation.
+- `app.py` — provides the Streamlit web interface.
+- `src/finance_agent.py` — implements the LLM agent and tool-calling logic.
+- `src/finance_tools.py` — contains financial calculation and purchase evaluation functions.
+- `src/week14_workflow.ipynb` — demonstrates the LangGraph workflow.
+- `tests/` — contains automated tests.
 
-The agent uses `gpt-4o-mini` with temperature set to zero.
+**Financial tools:**
 
-LangChain tool binding allows the LLM to select appropriate tools. An allowlist ensures that only authorized tools can be executed.
+1. `monthly_savings_tool` — calculates monthly savings.
+2. `project_savings_tool` — projects savings over time.
+3. `savings_goal_tool` — checks whether a savings goal can be achieved, including current savings.
+4. `evaluate_purchase_tool` — evaluates an additional purchase and its effect on savings.
 
-LangGraph is used for a separate stateful financial workflow with conditional routing.
+The LLM uses tool calling to select appropriate financial operations.
+
+LangGraph organizes stateful workflow operations, conditional transitions, purchase history, cancellation, and recalculation.
+
+Streamlit provides a simple interface for entering financial information and viewing results.
 
 ## Evaluation Results and Limitations
 
-The project was evaluated using an automated Python test suite.
+The project was evaluated using automated tests.
 
-**Test result: 15 tests passed.**
+**Test result: 15 passed.**
 
 The tests cover:
-
-- Monthly savings calculations.
-- Savings projections.
-- Savings goal evaluation.
-- Invalid and negative financial inputs.
-- Prompt injection protection.
+- Financial calculations.
+- Input validation.
+- Invalid and negative values.
 - Unauthorized tool calls.
 - Execution step and tool call limits.
 - Repeated tool failures.
-- Retry handling.
+- Retry behavior.
+- Reliability and guardrails.
 
-The application also records execution events using logging.
+The project also includes logging to record important events and blocked operations.
 
 **Limitations:**
 
-- The application provides calculations and recommendations, not professional financial advice.
-- It does not connect to real bank accounts or perform financial transactions.
-- The accuracy of LLM-generated explanations depends on the model, while financial calculations are handled by Python tools.
-- Prompt injection tests use mock models and controlled test scenarios; they do not guarantee protection against every possible attack.
+- Financial results depend on the accuracy of user-provided information.
+- The application provides estimates and does not connect directly to bank accounts.
+- The agent does not execute real financial transactions.
+- Prompt-injection testing uses controlled test scenarios and does not represent exhaustive security testing.
+- The application is an educational prototype, not a professional financial advisory service.
 
 ## Tool Selection Evidence (C/A)
 
-The agent uses LangChain's `bind_tools()` functionality to make financial tools available to the LLM.
+The project uses an allowlist to restrict the agent to approved financial tools.
 
-The LLM can select a tool based on the user's request. The agent then checks whether the requested tool is authorized before executing it.
+The available tools are:
+- `monthly_savings_tool`
+- `project_savings_tool`
+- `savings_goal_tool`
+- `evaluate_purchase_tool`
 
-The four available tools support monthly savings calculation, savings projection, savings goal evaluation, and purchase evaluation.
+The agent selects tools according to the user's request.
 
-This demonstrates LLM-based tool selection and execution.
+Unauthorized operations, such as transferring money, are blocked.
+
+Execution limits and input validation help prevent invalid or excessive tool calls.
 
 ## State, Multi-step Trace, and Guardrails (A)
 
-The project includes a stateful LangGraph workflow.
+The LangGraph workflow uses shared state to store financial information and intermediate results.
 
-The workflow stores financial information, purchase history, intermediate calculations, and the final response. Conditional routing allows the workflow to respond differently depending on the user's action.
+The state includes:
+- Monthly income and expenses.
+- Current savings.
+- Savings goal and target period.
+- Purchase information and purchase history.
+- Monthly savings and projected savings.
+- Workflow status and response.
 
-**Example multi-step scenario:**
+**Example scenario:**
 
-Initial financial information:
+A user has:
+- Monthly income: 250,000 KZT.
+- Monthly expenses: 180,000 KZT.
+- Current savings: 200,000 KZT.
+- Savings period: 6 months.
+- Savings goal: 500,000 KZT.
+- Additional purchase: Guitar for 120,000 KZT.
 
-- Monthly income: 250,000 KZT
-- Monthly expenses: 180,000 KZT
-- Current savings: 200,000 KZT
-- Savings period: 6 months
-- Savings goal: 500,000 KZT
-- Additional purchase: Guitar costing 120,000 KZT
+The agent calculates monthly savings of 70,000 KZT.
 
-The workflow performs the following calculations:
+After purchasing the guitar, current savings become 80,000 KZT.
 
-1. Monthly savings: 250,000 - 180,000 = 70,000 KZT.
-2. Savings after purchasing the guitar: 200,000 - 120,000 = 80,000 KZT.
-3. Future savings over six months: 70,000 × 6 = 420,000 KZT.
-4. Projected savings after the purchase: 80,000 + 420,000 = 500,000 KZT.
+After six months, projected savings become 500,000 KZT.
 
-The user can also cancel the purchase. The workflow updates the purchase history and recalculates the results.
+If the purchase is cancelled, the workflow restores the previous savings amount and recalculates the projection to 620,000 KZT.
 
-After cancelling the guitar purchase, projected savings become:
-
-200,000 + (70,000 × 6) = 620,000 KZT.
-
-This is 120,000 KZT above the savings goal.
-
-**Implemented guardrails:**
-
-- Input validation.
-- Authorized tool allowlist.
-- Protection against unauthorized tool calls.
-- Maximum execution step and tool call limits.
-- Retry handling for temporary tool failures.
-- Stopping execution after repeated failures.
-- Prompt injection protection instructions.
-- Logging of execution events.
-
-These features were tested using the automated test suite.
+The project includes input validation, tool permissions, execution limits, repeated-failure handling, logging, and conditional workflow transitions.
 
 ## Research Paper and Presentation (A)
 
-**Selected research paper:**
+**Selected paper:**
 
-*From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents.*
+Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes.
 
-Authors: Ling Yue, Kushal Raj Bhandari, Ching-Yun Ko, Dhaval C Patel, Shuxin Lin, Nianjun Zhou, Jianxi Gao, Pin-Yu Chen, and Shaowu Pan.
+**Authors:** Daniel Pearson, Sidney Shapiro, Emiliano Sebastian Gonzalez Venegas, Sanad Al-Khatib, and Aurora Pinzón Arzola.
 
-Published in Findings of ACL: EMNLP 2026.
+**Original public release:** 21 July 2026.
 
-Official paper:  
-https://aclanthology.org/2026.findings-emnlp.1393/
+**Paper link:** https://arxiv.org/abs/2607.19297
 
-The paper discusses Agentic Computation Graphs and explains how LLM agent workflows can combine model calls, retrieval, tools, code execution, memory, and verification.
+**Local PDF:** `research/research-paper.pdf`
 
-It compares static workflows, which are defined before execution, with dynamic workflows, which can change depending on the task.
+The paper explains how LangGraph can support stateful and multi-step AI workflows through shared state, graph nodes, conditional routing, retries, interrupts, and checkpoints.
 
-This research is relevant to the project because the AI Personal Finance Agent uses a structured workflow with conditional routing and tool execution.
+The paper is relevant to my project because the AI Personal Finance Agent uses LangGraph to manage financial state, purchase history, conditional transitions, and savings recalculation.
 
-The project uses a predefined LangGraph workflow whose transitions depend on the current state and user action.
+**Figure selected for presentation:** Figure 1.
 
-The research paper was reviewed and summarized in `research/research-summary.md`. The paper will be discussed during the final project presentation.
+I will explain how different workflow paths depend on the current state and decisions. I will connect this concept to purchase evaluation, cancellation, and savings recalculation in my project.
 
 ## AI Assistance Disclosure
+
+AI assistance was used during project development for explanations, debugging, code suggestions, documentation, and preparation of the research summary.
+
+I reviewed and tested the implementation, adapted the code to the project requirements, and used automated tests to evaluate the application.
+'@ | Set-Content -Encoding utf8 .\reports\final-report.md
 
 ChatGPT was used as an AI assistance tool during project development.
 
