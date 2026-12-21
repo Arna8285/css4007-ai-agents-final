@@ -155,3 +155,11 @@ The presentation will explain how workflow paths depend on the current state and
 AI assistance was used for explanations, debugging, code suggestions, documentation, and research summary preparation.
 
 I reviewed and tested the implementation, adapted the code to the project requirements, and used automated tests to evaluate the application.
+
+## Scope Changes and Final Implementation
+
+The initial proposal included CSV transaction analysis and expense categorization. During development, the scope was refined to focus on a working AI Personal Finance Agent.
+
+The final application focuses on savings calculations, financial goal projections, additional purchase evaluation, and stateful workflows.
+
+CSV transaction analysis and category-based spending reports were not implemented. The application does not connect to bank accounts or execute real financial transactions.

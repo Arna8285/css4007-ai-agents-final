@@ -249,3 +249,22 @@ The agent will also be tested with different financial scenarios. Results and to
 - Submit the final commit hash.
 - Demonstrate the working agent.
 - Explain the architecture, tools, and guardrails.
+
+## Final Scope Update
+
+During development, the project scope was refined.
+
+The initial proposal included CSV transaction analysis, expense categorization, and saving financial plans. The final implementation focuses on interactive financial planning using user-provided income, expenses, current savings, and savings goals.
+
+The final application implements:
+- Monthly savings calculation.
+- Savings projection and goal evaluation.
+- Additional purchase evaluation.
+- Purchase history and cancellation.
+- Stateful workflow using LangGraph.
+- AI tool selection and execution.
+- Input validation, execution limits, and logging.
+
+CSV transaction analysis and category-based spending reports were not included in the final implementation. The application does not perform real financial transactions or modify external financial accounts.
+
+This scope refinement was made to focus on a working multi-step AI Personal Finance Agent.
